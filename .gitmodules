@@ -1,0 +1,3 @@
+[submodule "third_party/nuse"]
+	path = third_party/nuse
+	url = https://github.com/GaryLeutheuser/NUSE_CortexM4_Port
