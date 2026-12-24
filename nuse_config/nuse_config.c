@@ -34,6 +34,14 @@ ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
     static ADDR NUSE_Blinky_Task_Stack[1024] __attribute__((aligned(8)));
     static ADDR NUSE_Idle_Task_Stack[128] __attribute__((aligned(8)));
 
+    #define STACK_WORDS(stack) (sizeof(stack) / sizeof((stack)[0]))
+    
+    /* an even word count keeps the top of each stack 8-byte aligned too */
+    _Static_assert(STACK_WORDS(NUSE_Blinky_Task_Stack) % 2 == 0,
+    "Blinky stack word count must be even");
+    _Static_assert(STACK_WORDS(NUSE_Idle_Task_Stack) % 2 == 0,
+    "Idle stack word count must be even");
+    
     ROM ADDR NUSE_Task_Stack_Base[NUSE_TASK_NUMBER] =
     {
         /* addresses of task stacks ------ */
@@ -44,8 +52,8 @@ ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
     ROM U16 NUSE_Task_Stack_Size[NUSE_TASK_NUMBER] =
     {
         /* stack sizes ------ */
-        1024,
-        128
+        STACK_WORDS(NUSE_Blinky_Task_Stack),
+        STACK_WORDS(NUSE_Idle_Task_Stack)
     };
 
 #endif
