@@ -1,3 +1,6 @@
+#ifndef VARIO_I2C_H
+#define VARIO_I2C_H
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -12,3 +15,5 @@ void i2c_write(uint8_t address, const uint8_t *data, size_t len);
 
 // Bytes read to data pointer
 void i2c_read(uint8_t address, uint8_t *data, size_t len);
+
+#endif

@@ -40,9 +40,6 @@ void gpio_config_input(GPIO_TypeDef *port, const uint32_t pin,
   uint32_t pin_lsb = pin << UINT32_C(1);
   uint32_t pin_msk = UINT32_C(3) << pin_lsb;
 
-  // Input == 00b, clear the MODER bits for the pin
-  port->MODER &= ~pin_msk;
-
   // Set pull-up/pull-down resistor config
   uint32_t pull_value = UINT32_C(0);
   switch (pull_resistor_cfg) {
@@ -58,6 +55,9 @@ void gpio_config_input(GPIO_TypeDef *port, const uint32_t pin,
   }
 
   port->PUPDR = (port->PUPDR & ~pin_msk) | (pull_value << pin_lsb);
+
+  // Input == 00b, clear the MODER bits for the pin
+  port->MODER &= ~pin_msk;
 }
 
 void gpio_config_output(GPIO_TypeDef *port, uint32_t pin,
@@ -70,10 +70,6 @@ void gpio_config_output(GPIO_TypeDef *port, uint32_t pin,
   // e.g. pin 13 == bits 26 + 27
   uint32_t pin_pos = pin << UINT32_C(1);
   uint32_t pin_msk = UINT32_C(3) << pin_pos;
-
-  // Output == 01b, first clear the bits for a clean set
-  port->MODER &= ~pin_msk;
-  port->MODER |= (1u << pin_pos) & pin_msk;
 
   // Set output type
   if (otype == GPIO_PUSH_PULL) {
@@ -98,6 +94,10 @@ void gpio_config_output(GPIO_TypeDef *port, uint32_t pin,
   }
 
   port->PUPDR = (port->PUPDR & ~pin_msk) | (pull_value << pin_pos);
+
+  // Output == 01b, first clear the bits for a clean set
+  port->MODER &= ~pin_msk;
+  port->MODER |= (1u << pin_pos) & pin_msk;
 }
 
 void gpio_config_af(GPIO_TypeDef *port, uint32_t pin, uint16_t af_select,
@@ -110,10 +110,6 @@ void gpio_config_af(GPIO_TypeDef *port, uint32_t pin, uint16_t af_select,
   // e.g. pin 13 == bits 26 + 27
   uint32_t pin_pos = pin << UINT32_C(1);
   uint32_t pin_msk = UINT32_C(3) << pin_pos;
-
-  // AF == 10b, first clear the bits for a clean set
-  port->MODER &= ~pin_msk;
-  port->MODER |= (2u << pin_pos) & pin_msk;
 
   // Set output type
   if (otype == GPIO_PUSH_PULL) {
@@ -154,6 +150,10 @@ void gpio_config_af(GPIO_TypeDef *port, uint32_t pin, uint16_t af_select,
     port->AFR[1] |= af_select << af_pos;
   } else {
   }
+
+  // AF == 10b, first clear the bits for a clean set
+  port->MODER &= ~pin_msk;
+  port->MODER |= (2u << pin_pos) & pin_msk;
 }
 
 void gpio_write_pin(GPIO_TypeDef *port, uint32_t pin, bool state) {

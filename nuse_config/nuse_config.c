@@ -17,12 +17,14 @@
 /* Task ROM Data */
 
 void NUSE_Blinky_Task(void);   /* task function prototypes */
+void NUSE_UART_Task(void);
 void NUSE_Idle_Task(void);
 
 ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
 {
     /* addresses of task entry functions ------ */
     NUSE_Blinky_Task,
+    NUSE_UART_Task,
     NUSE_Idle_Task
 };
 
@@ -32,6 +34,7 @@ ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
     // to ensure the end is too. For FPU context, an additional 26+16 words of
     // headroom are required in each tasks' stack for context swaps.
     static ADDR NUSE_Blinky_Task_Stack[1024] __attribute__((aligned(8)));
+    static ADDR NUSE_UART_Task_Stack[1024] __attribute__((aligned(8)));
     static ADDR NUSE_Idle_Task_Stack[128] __attribute__((aligned(8)));
 
     #define STACK_WORDS(stack) (sizeof(stack) / sizeof((stack)[0]))
@@ -39,6 +42,8 @@ ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
     /* an even word count keeps the top of each stack 8-byte aligned too */
     _Static_assert(STACK_WORDS(NUSE_Blinky_Task_Stack) % 2 == 0,
     "Blinky stack word count must be even");
+    _Static_assert(STACK_WORDS(NUSE_UART_Task_Stack) % 2 == 0,
+    "UART stack word count must be even");
     _Static_assert(STACK_WORDS(NUSE_Idle_Task_Stack) % 2 == 0,
     "Idle stack word count must be even");
     
@@ -46,6 +51,7 @@ ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
     {
         /* addresses of task stacks ------ */
         NUSE_Blinky_Task_Stack,
+        NUSE_UART_Task_Stack,
         NUSE_Idle_Task_Stack
     };
 
@@ -53,6 +59,7 @@ ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
     {
         /* stack sizes ------ */
         STACK_WORDS(NUSE_Blinky_Task_Stack),
+        STACK_WORDS(NUSE_UART_Task_Stack),
         STACK_WORDS(NUSE_Idle_Task_Stack)
     };
 

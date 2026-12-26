@@ -1,3 +1,6 @@
+#ifndef GPIO_H
+#define GPIO_H
+
 #include "stm32f407xx.h"
 #include <stdbool.h>
 #include <stdint.h>
@@ -24,3 +27,5 @@ void gpio_config_af(GPIO_TypeDef *port, uint32_t pin, uint16_t af_select,
                     gpio_pull_t pull, gpio_otype_t otype);
 
 void gpio_write_pin(GPIO_TypeDef *port, uint32_t pin, bool state);
+
+#endif

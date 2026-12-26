@@ -22,7 +22,7 @@ COMMON_FLAGS = -std=gnu11 -ffreestanding -ffunction-sections -fdata-sections -fs
 ifeq ($(BUILD),prod)
   COMMON_FLAGS += -Os
 else ifeq ($(BUILD),debug)
-  COMMON_FLAGS += -O0 -DDEBUG
+  COMMON_FLAGS += -O0 -DDEBUG -DENABLE_PENDSV_TRACE
 else
   $(error BUILD must be debug or prod)
 endif

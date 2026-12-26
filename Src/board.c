@@ -11,6 +11,19 @@ void board_init(void) {
   gpio_config_af(GPIOB, 8, 4, GPIO_PULL_UP, GPIO_OPEN_DRAIN);
   gpio_config_af(GPIOB, 9, 4, GPIO_PULL_UP, GPIO_OPEN_DRAIN);
 
+  // USART2.
+  // AF7 on PA2 - TX and PA3 - RX
+  gpio_config_af(GPIOA, 2, 7, GPIO_PULL_UP, GPIO_PUSH_PULL);
+  gpio_config_af(GPIOA, 3, 7, GPIO_PULL_UP, GPIO_PUSH_PULL);
+
+#ifdef ENABLE_PENDSV_TRACE
+  // Logic analyzer trace pins, driven by the NUSE port and SysTick_Handler:
+  // PE4: SysTick ISR, PE5: PendSV, PE6-7: active task index.
+  for (uint32_t pin = 4U; pin <= 7U; pin++) {
+    gpio_config_output(GPIOE, pin, GPIO_NO_PULL, GPIO_PUSH_PULL);
+  }
+#endif
+
   // SysTick: 1 ms period on the processor clock, counter running but
   // interrupt off. board_delay_ms() polls it before the scheduler starts;
   // board_start_tick() turns the interrupt on for NUSE.

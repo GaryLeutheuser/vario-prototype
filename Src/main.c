@@ -2,6 +2,7 @@
 #include "drivers/ms5611.h"
 #include "hal/gpio.h"
 #include "hal/i2c.h"
+#include "hal/uart.h"
 #include "priority.h"
 #include "stm32f407xx.h"
 #include <stdbool.h>
@@ -37,24 +38,41 @@ void NUSE_Blinky_Task(void) {
   }
 }
 
-// Task 1: lowest priority, runs when nothing else is ready.
+void NUSE_UART_Task(void) {
+  uint32_t i = 0;
+  for (;;) {
+    uart_puts("Hello, world! ");
+    uart_put_hex32(i++);
+    uart_puts("\r\n");
+    NUSE_Task_Sleep(100);
+  }
+}
+
 void NUSE_Idle_Task(void) {
   for (;;) {
-    // __WFI();
   }
 }
 
 // SysTick drives the NUSE tick.
-void SysTick_Handler(void) { NUSE_Real_Time_Clock_ISR(); }
+void SysTick_Handler(void) {
+#ifdef ENABLE_PENDSV_TRACE
+  GPIOE->BSRR = GPIO_BSRR_BS4; // PE4 High
+#endif
+  NUSE_Real_Time_Clock_ISR();
+#ifdef ENABLE_PENDSV_TRACE
+  GPIOE->BSRR = GPIO_BSRR_BR4; // PE4 Low
+#endif
+}
 
 int main(void) {
   NUSE_Init(); // initialize kernel data
 
   // User initialization
   initLed();
+  i2c_init();
+  uart_init();
 
   board_init();
-  i2c_init();
 
   // ms5611_init();
 
