@@ -3,6 +3,18 @@
 #include "stm32f407xx.h"
 #include <stdint.h>
 
+// Begin order matters
+#include <nuse_config.h>
+
+#include <nuse_codes.h>
+
+#include <nuse_types.h>
+
+#include <nuse_data.h>
+
+#include <nuse_prototypes.h>
+// End order matters
+
 // 16 MHz HSI / 16000 = 1 kHz, matching the NUSE tick.
 #define SYSTICK_RELOAD_1MS UINT32_C(15999)
 
@@ -47,3 +59,5 @@ void board_start_tick(void) {
   SysTick->VAL = 0U;
   SysTick->CTRL |= SysTick_CTRL_TICKINT_Msk;
 }
+
+uint32_t board_millis(void) { return (uint32_t)NUSE_Clock_Retrieve(); }

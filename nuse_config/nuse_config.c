@@ -173,13 +173,13 @@ ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
     ROM U16 NUSE_Timer_Initial_Time[NUSE_TIMER_NUMBER] =
     {
         /* timer initial times ------ */
-        100
+        1000 // Frequency of UART demo task output
     };
 
     ROM U16 NUSE_Timer_Reschedule_Time[NUSE_TIMER_NUMBER] =
     {
         /* timer reschedule times ------ */
-        100
+        1000 // Frequency of UART demo task output
     };
 
     #if NUSE_TIMER_EXPIRATION_ROUTINE_SUPPORT || NUSE_INCLUDE_EVERYTHING

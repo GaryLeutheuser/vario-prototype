@@ -22,6 +22,10 @@ void uart_init(void) {
   USART2->CR1 |= USART_CR1_UE;
 }
 
+// Note that this blocks (and can block for quite a while
+// for large inputs). It's fine for a first pass, but when
+// we start reading the MS5611 regularly this is likely to
+// cause some timing issues and we can revisit it.
 void uart_puts(const char *s) {
   while (*s != '\0') {
     // Wait for transmit data register empty
@@ -34,6 +38,8 @@ void uart_puts(const char *s) {
   }
 }
 
+// So we have some number support without needing to
+// implement an entire formatter yet (or maybe ever; we'll see).
 void uart_put_hex32(uint32_t value) {
   static const char digits[] = "0123456789abcdef";
   char buf[11]; // "0x" + 8 digits + '\0'

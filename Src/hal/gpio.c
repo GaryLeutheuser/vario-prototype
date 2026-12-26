@@ -143,11 +143,11 @@ void gpio_config_af(GPIO_TypeDef *port, uint32_t pin, uint16_t af_select,
   if (pin < UINT32_C(8)) {
     uint32_t af_pos = UINT32_C(4) * pin;
     port->AFR[0] &= ~(UINT32_C(0xF) << af_pos);
-    port->AFR[0] |= af_select << af_pos;
+    port->AFR[0] |= (uint32_t)(af_select << af_pos);
   } else if (pin <= UINT32_C(15)) {
     uint32_t af_pos = UINT32_C(4) * (pin - UINT32_C(8));
     port->AFR[1] &= ~(UINT32_C(0xF) << af_pos);
-    port->AFR[1] |= af_select << af_pos;
+    port->AFR[1] |= (uint32_t)(af_select << af_pos);
   } else {
   }
 

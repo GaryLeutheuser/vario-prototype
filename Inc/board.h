@@ -12,4 +12,7 @@ void board_delay_ms(uint32_t ms);
 // Enable the SysTick interrupt that drives the NUSE tick.
 void board_start_tick(void);
 
+// Retrieve current tick value.
+uint32_t board_millis(void);
+
 #endif
