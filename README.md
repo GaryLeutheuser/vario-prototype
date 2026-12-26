@@ -8,7 +8,7 @@ This project follows on to my project to port the Nucleus SE RTOS to Cortex-M4: 
 
 ## Status
 - [x] Requirements and design
-- [ ] Debug output over UART
+- [x] Debug output over UART
 - [ ] Blocking I2C
 - [ ] MS5611 driver
 - [ ] Sensor task on NUSE

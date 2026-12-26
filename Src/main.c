@@ -81,13 +81,7 @@ int main(void) {
   NUSE_Init(); // initialize kernel data
 
   // User initialization
-  initLed();
-  i2c_init();
-  uart_init();
-
   board_init();
-
-  // ms5611_init();
 
   // SysTick shares the NUSE level so its ISR is masked by NUSE critical
   // sections; PendSV is lowest (15) so switches never interrupt other ISRs.
@@ -95,5 +89,18 @@ int main(void) {
   NVIC_SetPriority(PendSV_IRQn, 15U);
   board_start_tick();
 
+  initLed();
+  i2c_init();
+  uart_init();
+
+  (void)ms5611_init();
+
+  ms5611_pressure_read();
+  ms5611_temperature_read();
+  ms5611_test_read();
+
   NUSE_Scheduler(); // start tasks; does not return
+
+  while (1) {
+  }
 }

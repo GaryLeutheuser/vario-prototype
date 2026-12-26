@@ -120,7 +120,7 @@
 #define NUSE_SYSTEM_TIME_SUPPORT    TRUE        /* Enables the system tick clock */
 
 #define NUSE_CLOCK_SET              FALSE       /* Service call enabler */
-#define NUSE_CLOCK_RETRIEVE         FALSE       /* Service call enabler */
+#define NUSE_CLOCK_RETRIEVE         TRUE        /* Service call enabler */
 
 /*** System Diagnostics ***/
 
