@@ -79,10 +79,10 @@
 
 /*** Semaphores ***/
 
-#define NUSE_SEMAPHORE_NUMBER       0           /* Number of semaphores in the system - 0-16 */
+#define NUSE_SEMAPHORE_NUMBER       1           /* Number of semaphores in the system - 0-16 */
 
-#define NUSE_SEMAPHORE_OBTAIN       FALSE       /* Service call enabler */
-#define NUSE_SEMAPHORE_RELEASE      FALSE       /* Service call enabler */
+#define NUSE_SEMAPHORE_OBTAIN       TRUE        /* Service call enabler */
+#define NUSE_SEMAPHORE_RELEASE      TRUE        /* Service call enabler */
 #define NUSE_SEMAPHORE_RESET        FALSE       /* Service call enabler */
 #define NUSE_SEMAPHORE_INFORMATION  FALSE       /* Service call enabler */
 #define NUSE_SEMAPHORE_COUNT        FALSE       /* Service call enabler */
@@ -105,19 +105,19 @@
 
 /*** Timers ***/
 
-#define NUSE_TIMER_NUMBER           0           /* Number of application timers in the system - 0-16 */
+#define NUSE_TIMER_NUMBER           1           /* Number of application timers in the system - 0-16 */
 
-#define NUSE_TIMER_CONTROL          FALSE       /* Service call enabler */
+#define NUSE_TIMER_CONTROL          TRUE        /* Service call enabler */
 #define NUSE_TIMER_GET_REMAINING    FALSE       /* Service call enabler */
 #define NUSE_TIMER_RESET            FALSE       /* Service call enabler */
 #define NUSE_TIMER_INFORMATION      FALSE       /* Service call enabler */
 #define NUSE_TIMER_COUNT            FALSE       /* Service call enabler */
 
-#define NUSE_TIMER_EXPIRATION_ROUTINE_SUPPORT FALSE /* Enables execution of timer expiration function */
+#define NUSE_TIMER_EXPIRATION_ROUTINE_SUPPORT TRUE  /* Enables execution of timer expiration function */
 
 /*** System time ***/
 
-#define NUSE_SYSTEM_TIME_SUPPORT    TRUE       /* Enables the system tick clock */
+#define NUSE_SYSTEM_TIME_SUPPORT    TRUE        /* Enables the system tick clock */
 
 #define NUSE_CLOCK_SET              FALSE       /* Service call enabler */
 #define NUSE_CLOCK_RETRIEVE         FALSE       /* Service call enabler */

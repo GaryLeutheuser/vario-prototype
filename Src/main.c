@@ -23,6 +23,18 @@
 #include "nuse_prototypes.h"
 // End of order matters.
 
+#define UART_SEM 0
+#define UART_TIMER 0
+
+// Runs when the UART application timer expires.
+// SysTick's handler runs this in an ISR context
+// at NUSE_PRIORITY_LEVEL so it's safe to call
+// NUSE APIs such as semaphore release.
+void UART_Timer_Expired(U8 param) {
+  (void)param;
+  (void)NUSE_Semaphore_Release(UART_SEM);
+}
+
 // Task 0 (see nuse_config/nuse_config.c)
 void NUSE_Blinky_Task(void) {
   bool led_state = false;
@@ -39,12 +51,13 @@ void NUSE_Blinky_Task(void) {
 }
 
 void NUSE_UART_Task(void) {
+  (void)NUSE_Timer_Control(UART_TIMER, NUSE_ENABLE_TIMER);
   uint32_t i = 0;
   for (;;) {
+    (void)NUSE_Semaphore_Obtain(UART_SEM, NUSE_SUSPEND);
     uart_puts("Hello, world! ");
     uart_put_hex32(i++);
     uart_puts("\r\n");
-    NUSE_Task_Sleep(100);
   }
 }
 

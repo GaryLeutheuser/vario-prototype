@@ -159,6 +159,7 @@ ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
     ROM U8 NUSE_Semaphore_Initial_Value[NUSE_SEMAPHORE_NUMBER] =
     {
         /* semaphore initial count values */
+        0
     };
 
 #endif
@@ -172,26 +173,31 @@ ROM ADDR NUSE_Task_Start_Address[NUSE_TASK_NUMBER] =
     ROM U16 NUSE_Timer_Initial_Time[NUSE_TIMER_NUMBER] =
     {
         /* timer initial times ------ */
+        100
     };
 
     ROM U16 NUSE_Timer_Reschedule_Time[NUSE_TIMER_NUMBER] =
     {
         /* timer reschedule times ------ */
+        100
     };
 
     #if NUSE_TIMER_EXPIRATION_ROUTINE_SUPPORT || NUSE_INCLUDE_EVERYTHING
 
         /* need prototypes of expiration routines here */
+        void UART_Timer_Expired(U8 param);
 
         ROM ADDR NUSE_Timer_Expiration_Routine_Address[NUSE_TIMER_NUMBER] =
         {
             /* addresses of timer expiration routines ------ */
             /* can be NULL */
+            (ADDR)UART_Timer_Expired
         };
 
         ROM U8 NUSE_Timer_Expiration_Routine_Parameter[NUSE_TIMER_NUMBER] =
         {
             /* timer expiration routine parameters ------ */
+            0
         };
 
     #endif
