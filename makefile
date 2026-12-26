@@ -77,7 +77,7 @@ clean:
 flash: $(TARGET)
 	pyocd flash --target stm32f407vg $<
 
-# Regenerate build/compile_commands.json (clangd, cppcheck/MISRA) with bear.
+# Regenerate build/compile_commands.json (clangd, cppcheck) with bear.
 .PHONY: compdb
 compdb:
 	mkdir -p build

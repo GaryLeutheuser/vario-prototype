@@ -5,8 +5,8 @@
 
 extern uint8_t _stack_pointer;
 
-extern uint8_t _sdata, _edata, _data_flash, _sbss,
-    _ebss; // see stm32f407.ld
+extern uint8_t _sdata[], _edata[], _data_flash[], _sbss[],
+    _ebss[]; // see stm32f407.ld
 
 // For unimplemented ISRs.
 void Default_Handler(void) {
@@ -19,13 +19,15 @@ void Default_Handler(void) {
 
 void Reset_Handler(void) {
   // copy data
-  for (ptrdiff_t i = 0; i < &_edata - &_sdata; ++i) {
-    (&_sdata)[i] = (&_data_flash)[i];
+  size_t len = (size_t)((uintptr_t)_edata - (uintptr_t)_sdata);
+  for (size_t i = 0; i < len; ++i) {
+    (_sdata)[i] = (_data_flash)[i];
   }
 
   // zero bss
-  for (ptrdiff_t i = 0; i < &_ebss - &_sbss; ++i) {
-    (&_sbss)[i] = 0;
+  len = (size_t)((uintptr_t)_ebss - (uintptr_t)_sbss);
+  for (size_t i = 0; i < len; ++i) {
+    (_sbss)[i] = 0;
   }
 
 #ifdef __ARM_FP

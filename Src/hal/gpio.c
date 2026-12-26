@@ -1,5 +1,3 @@
-// cppcheck-suppress misra-c2012-11.4 ; see deviations.md D-001
-
 #include "hal/gpio.h"
 #include "stm32f407xx.h"
 #include <stdbool.h>

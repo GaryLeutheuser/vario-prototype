@@ -40,7 +40,6 @@ void NUSE_Blinky_Task(void) {
 // Task 1: lowest priority, runs when nothing else is ready.
 void NUSE_Idle_Task(void) {
   for (;;) {
-    // cppcheck-suppress misra-c2012-17.3 ; macro, see tool-defects.md TD-001
     // __WFI();
   }
 }
