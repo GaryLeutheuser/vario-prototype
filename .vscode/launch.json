@@ -27,6 +27,28 @@
             "targetId": "stm32f407vg",
             "gdbPath": "arm-none-eabi-gdb",
             "svdFile": "${workspaceFolder}/.vscode/STM32F407_SCB.svd"
+        },
+        {
+            // Host unit test under gdb. Open the tests/test_<name>.c you want
+            // to debug, set breakpoints (in it or in the code under test),
+            // then start this.
+            "name": "Debug unit test (current test file)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/tests/bin/${fileBasenameNoExtension}",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "build tests",
+            "stopAtEntry": false,
+            // LeakSanitizer can't run under a debugger (both use ptrace).
+            "environment": [
+                { "name": "ASAN_OPTIONS", "value": "detect_leaks=0" }
+            ],
+            "setupCommands": [
+                { "text": "-enable-pretty-printing", "ignoreFailures": true },
+                { "text": "set debuginfod enabled off", "ignoreFailures": true }
+            ]
         }
     ]
 }

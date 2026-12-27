@@ -1,5 +1,5 @@
 #include "hal/i2c.h"
-#include "board.h"
+#include "hal/wait.h"
 #include "stm32f4xx.h"
 #include <stdbool.h>
 
@@ -14,27 +14,11 @@
     }                                                                          \
   } while (0)
 
-static bool flag_matches(const volatile uint32_t *reg, uint32_t mask,
-                         bool want_set) {
-  return ((*reg & mask) != 0u) == want_set;
-}
-
-// A timeout function used to wait for a given flag during I2C operations.
-// This must NEVER be called while interrupts at NUSE_PRIORITY_LEVEL are
-// disabled. This relies on SysTick updating the NUSE tick, and with
-// those interrupts disabled the timer never moves and you sit forever.
+// wait_flag() as an i2c_status_t, so it works with I2C_TRY. See hal/wait.h
+// Never use with NUSE-level interrupts disabled.
 static i2c_status_t i2c_wait_flag(const volatile uint32_t *reg, uint32_t mask,
                                   bool want_set, uint32_t timeout_ms) {
-  const uint32_t start = board_millis();
-  while (1) {
-    const uint32_t now = board_millis();
-    if (flag_matches(reg, mask, want_set)) {
-      return I2C_OK;
-    }
-    if (now - start >= timeout_ms) {
-      return I2C_ERR_TIMEOUT;
-    }
-  }
+  return wait_flag(reg, mask, want_set, timeout_ms) ? I2C_OK : I2C_ERR_TIMEOUT;
 }
 
 void i2c_init(void) {

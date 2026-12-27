@@ -73,6 +73,11 @@ $(BUILD_DIR)/%.o: %.S makefile
 clean:
 	rm -rf build/
 
+# Host-side unit tests (see tests/Makefile).
+.PHONY: test
+test:
+	$(MAKE) --no-print-directory -C tests
+
 .PHONY: flash
 flash: $(TARGET)
 	pyocd flash --target stm32f407vg $<

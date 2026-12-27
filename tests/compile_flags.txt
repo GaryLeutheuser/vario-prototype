@@ -1,0 +1,8 @@
+-std=gnu11
+-Isupport
+-Ifakes
+-I../Inc
+-I../third_party/unity
+-Wall
+-Wextra
+-Wconversion

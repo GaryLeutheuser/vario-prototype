@@ -1,0 +1,4 @@
+# Host test sources aren't in build/compile_commands.json (that's the ARM
+# firmware build). Search upward instead, which finds tests/compile_flags.txt.
+CompileFlags:
+  CompilationDatabase: Ancestors

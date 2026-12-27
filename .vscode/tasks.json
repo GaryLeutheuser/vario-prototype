@@ -12,6 +12,29 @@
             "problemMatcher": [
                 "$gcc"
             ]
+        },
+        {
+            "label": "build tests",
+            "type": "shell",
+            "command": "make -C tests build",
+            "group": "build",
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": "absolute"
+            }
+        },
+        {
+            "label": "run tests",
+            "type": "shell",
+            "command": "make test",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": "absolute"
+            }
         }
     ]
 }
