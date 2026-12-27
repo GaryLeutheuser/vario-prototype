@@ -5,10 +5,6 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-void initLed(void);
-void orangeLedOn(void);
-void orangeLedOff(void);
-
 typedef enum { GPIO_PUSH_PULL = 0, GPIO_OPEN_DRAIN = 1 } gpio_otype_t;
 
 typedef enum {

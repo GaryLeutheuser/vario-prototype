@@ -1,6 +1,5 @@
 #include "board.h"
 #include "drivers/ms5611.h"
-#include "hal/gpio.h"
 #include "hal/i2c.h"
 #include "hal/uart.h"
 #include "priority.h"
@@ -39,13 +38,8 @@ void UART_Timer_Expired(U8 param) {
 void NUSE_Blinky_Task(void) {
   bool led_state = false;
   for (;;) {
-    if (led_state) {
-      orangeLedOff();
-      led_state = false;
-    } else {
-      orangeLedOn();
-      led_state = true;
-    }
+    led_state = !led_state;
+    board_led_set(led_state);
     NUSE_Task_Sleep(1000);
   }
 }
@@ -89,7 +83,6 @@ int main(void) {
   NVIC_SetPriority(PendSV_IRQn, 15U);
   board_start_tick();
 
-  initLed();
   i2c_init();
   uart_init();
 

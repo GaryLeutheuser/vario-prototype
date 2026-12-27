@@ -18,15 +18,31 @@
 // 16 MHz HSI / 16000 = 1 kHz, matching the NUSE tick.
 #define SYSTICK_RELOAD_1MS UINT32_C(15999)
 
+// DISC1 pin map
+#define I2C1_SCL_PIN 8u      // PB8, AF4
+#define I2C1_SDA_PIN 9u      // PB9, AF4
+#define USART2_TX_PIN 2u     // PA2, AF7 (to FTDI RX)
+#define USART2_RX_PIN 3u     // PA3, AF7 (from FTDI TX)
+#define CS43L22_RESET_PIN 4u // PD4, active low
+#define LED_ORANGE_PIN 13u   // PD13
+
 void board_init(void) {
+  // DISC1 has a CS43L22 on the I2C1 bus, which we use for the MS5611. Hold it
+  // in reset to avoid contention.
+  gpio_config_output(GPIOD, CS43L22_RESET_PIN, GPIO_NO_PULL, GPIO_PUSH_PULL);
+  gpio_write_pin(GPIOD, CS43L22_RESET_PIN, false);
+
   // I2C1 - PB8: SCL, PB9: SDA
-  gpio_config_af(GPIOB, 8, 4, GPIO_PULL_UP, GPIO_OPEN_DRAIN);
-  gpio_config_af(GPIOB, 9, 4, GPIO_PULL_UP, GPIO_OPEN_DRAIN);
+  gpio_config_af(GPIOB, I2C1_SCL_PIN, 4, GPIO_PULL_UP, GPIO_OPEN_DRAIN);
+  gpio_config_af(GPIOB, I2C1_SDA_PIN, 4, GPIO_PULL_UP, GPIO_OPEN_DRAIN);
 
   // USART2.
   // AF7 on PA2 - TX and PA3 - RX
-  gpio_config_af(GPIOA, 2, 7, GPIO_PULL_UP, GPIO_PUSH_PULL);
-  gpio_config_af(GPIOA, 3, 7, GPIO_PULL_UP, GPIO_PUSH_PULL);
+  gpio_config_af(GPIOA, USART2_TX_PIN, 7, GPIO_PULL_UP, GPIO_PUSH_PULL);
+  gpio_config_af(GPIOA, USART2_RX_PIN, 7, GPIO_PULL_UP, GPIO_PUSH_PULL);
+
+  // Orange user LED, starts off.
+  gpio_config_output(GPIOD, LED_ORANGE_PIN, GPIO_NO_PULL, GPIO_PUSH_PULL);
 
 #ifdef ENABLE_PENDSV_TRACE
   // Logic analyzer trace pins, driven by the NUSE port and SysTick_Handler:
@@ -43,6 +59,8 @@ void board_init(void) {
   SysTick->VAL = 0U;
   SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_ENABLE_Msk;
 }
+
+void board_led_set(bool on) { gpio_write_pin(GPIOD, LED_ORANGE_PIN, on); }
 
 void board_delay_ms(uint32_t ms) {
   // COUNTFLAG sets each time the counter wraps (every 1 ms) and clears on

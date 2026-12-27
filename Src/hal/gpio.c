@@ -165,12 +165,3 @@ void gpio_write_pin(GPIO_TypeDef *port, uint32_t pin, bool state) {
     port->BSRR = (UINT32_C(1) << (pin + UINT32_C(16)));
   }
 }
-
-void initLed(void) {
-  // I/O PD13 - orange LED on discovery board
-  gpio_config_output(GPIOD, 13, GPIO_NO_PULL, GPIO_PUSH_PULL);
-}
-
-void orangeLedOn(void) { gpio_write_pin(GPIOD, 13, true); }
-
-void orangeLedOff(void) { gpio_write_pin(GPIOD, 13, false); }
