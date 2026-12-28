@@ -2,6 +2,7 @@
 -Isupport
 -Ifakes
 -I../Inc
+-I../Src
 -I../third_party/unity
 -Wall
 -Wextra

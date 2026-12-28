@@ -28,13 +28,18 @@ test_wait_SRCS := Src/hal/wait.c tests/fakes/fake_board.c
 
 # tests/support comes first so its host stand-ins (e.g. stm32f407xx.h) are
 # found instead of the real device headers.
+# Src is on the path for drivers' internal headers (e.g.
+# drivers/ms5611_internal.h), which only their own .c and tests include.
 INCLUDES := -I$(TESTS_DIR)/support -I$(TESTS_DIR)/fakes -I$(ROOT)/Inc \
-            -I$(ROOT)/third_party/unity
+            -I$(ROOT)/Src -I$(ROOT)/third_party/unity
 
 # Sanitizers catch out-of-bounds accesses and undefined behaviour (e.g. signed
 # overflow) while the tests run.
+# UNITY_USE_FLUSH_STDOUT flushes after each test, so results printed before a
+# sanitizer abort aren't lost in the stdout buffer.
 BASE_FLAGS := -std=gnu11 -g -O0 -MMD -MP -fsanitize=address,undefined \
-              -fno-omit-frame-pointer -fno-sanitize-recover=undefined
+              -fno-omit-frame-pointer -fno-sanitize-recover=undefined \
+              -DUNITY_USE_FLUSH_STDOUT
 # Same warning set as the firmware, so code under test gets the same scrutiny.
 STRICT_WARNINGS := -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow \
                    -Wimplicit-fallthrough -Wundef -Wdouble-promotion \

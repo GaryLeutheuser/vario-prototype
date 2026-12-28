@@ -1,3 +1,6 @@
+#ifndef VARIO_MS5611_H
+#define VARIO_MS5611_H
+
 #include <stdint.h>
 
 typedef enum {
@@ -10,12 +13,12 @@ typedef enum {
 // it busy-waits on SysTick (see board_delay_ms()).
 ms5611_status_t ms5611_init(void);
 
-// Read all PROM values from MS5611 into the provided data
-ms5611_status_t ms5611_read_PROM(uint16_t data[8]);
+// Reads and compensates both pressure and temperature.
+// They are returned as 0.01 mbar (Pa) and 0.01 deg C formats.
+// Blocks for around 20 ms minimum due to conversion delays.
+// Single caller only, NOT re-entrant.
+//
+// Must call ms5611_init() before calling.
+ms5611_status_t ms5611_read(int32_t *pressure, int32_t *temp);
 
-uint8_t ms5611_crc4(uint16_t n_prom[8]);
-
-uint32_t ms5611_pressure_read(void);
-uint32_t ms5611_temperature_read(void);
-
-void ms5611_test_read(void);
+#endif

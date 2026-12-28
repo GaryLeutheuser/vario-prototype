@@ -87,10 +87,8 @@ int main(void) {
   uart_init();
 
   (void)ms5611_init();
-
-  ms5611_pressure_read();
-  ms5611_temperature_read();
-  ms5611_test_read();
+  int32_t pressure, temperature;
+  ms5611_read(&pressure, &temperature);
 
   NUSE_Scheduler(); // start tasks; does not return
 
